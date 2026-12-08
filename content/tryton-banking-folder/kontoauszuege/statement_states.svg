@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This file is part of the account_banking_folder module for Tryton.
+The COPYRIGHT file at the top level of this repository contains the full
+copyright notices and license terms. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390"
+    viewBox="0 0 900 390" font-family="Helvetica, Arial, sans-serif"
+    font-size="12" role="img" aria-labelledby="title desc">
+  <title id="title">States of a statement file</title>
+  <desc id="desc">Main path New, Checked, Ready to Import, Imported,
+    Archived; the states Ignored, Duplicate, Error and Discarded are listed
+    in the tab To Review. The functions are the arrows; the table below the
+    figure lists the same transitions.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+        markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <style>
+    .main { fill: #eaf1fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .review { fill: #fff4d6; stroke: #b08a1e; stroke-width: 1.5; }
+    .error { fill: #fde4e4; stroke: #b03a3a; stroke-width: 1.5; }
+    .final { fill: #eeeeee; stroke: #666666; stroke-width: 1.5; }
+    .group { fill: none; stroke: #b08a1e; stroke-width: 1;
+      stroke-dasharray: 6 4; }
+    .edge { fill: none; stroke: #333333; stroke-width: 1.3;
+      marker-end: url(#arrow); }
+    .label { font-size: 11px; fill: #222222; }
+    .small { font-size: 10px; fill: #444444; }
+    .state { font-size: 12px; font-weight: bold; fill: #111111; }
+  </style>
+
+  <!-- start -->
+  <circle cx="22" cy="72" r="6" fill="#333333"/>
+  <path class="edge" d="M 28 72 H 58"/>
+  <text class="small" x="12" y="38">Fetch Statement Files (IN)</text>
+
+  <!-- main path -->
+  <rect class="main" x="60" y="50" width="120" height="44" rx="6"/>
+  <text class="state" x="120" y="76" text-anchor="middle">New</text>
+  <rect class="main" x="230" y="50" width="120" height="44" rx="6"/>
+  <text class="state" x="290" y="76" text-anchor="middle">Checked</text>
+  <rect class="main" x="400" y="50" width="120" height="44" rx="6"/>
+  <text class="state" x="460" y="76" text-anchor="middle">Ready to Import</text>
+  <rect class="main" x="570" y="50" width="120" height="44" rx="6"/>
+  <text class="state" x="630" y="76" text-anchor="middle">Imported</text>
+  <rect class="final" x="740" y="50" width="120" height="44" rx="6"/>
+  <text class="state" x="800" y="76" text-anchor="middle">Archived</text>
+
+  <path class="edge" d="M 180 72 H 228"/>
+  <text class="label" x="205" y="66" text-anchor="middle">Check</text>
+  <path class="edge" d="M 350 72 H 398"/>
+  <text class="label" x="375" y="66" text-anchor="middle">Assign</text>
+  <path class="edge" d="M 520 72 H 568"/>
+  <text class="label" x="545" y="66" text-anchor="middle">Import</text>
+  <path class="edge" d="M 690 72 H 738"/>
+  <text class="label" x="715" y="66" text-anchor="middle">Archive</text>
+  <text class="small" x="630" y="110" text-anchor="middle">by hand or after</text>
+  <text class="small" x="630" y="122" text-anchor="middle">the days until archiving</text>
+
+  <!-- tab To Review -->
+  <rect class="group" x="40" y="230" width="680" height="100" rx="8"/>
+  <text class="label" x="50" y="248">Tab To Review</text>
+  <rect class="review" x="60" y="262" width="110" height="44" rx="6"/>
+  <text class="state" x="115" y="288" text-anchor="middle">Ignored</text>
+  <rect class="review" x="220" y="262" width="110" height="44" rx="6"/>
+  <text class="state" x="275" y="288" text-anchor="middle">Duplicate</text>
+  <rect class="error" x="380" y="262" width="110" height="44" rx="6"/>
+  <text class="state" x="435" y="288" text-anchor="middle">Error</text>
+  <rect class="review" x="560" y="262" width="110" height="44" rx="6"/>
+  <text class="state" x="615" y="288" text-anchor="middle">Discarded</text>
+  <path class="edge" d="M 490 284 H 558"/>
+  <text class="small" x="524" y="278" text-anchor="middle">Discard</text>
+
+  <!-- from the main path into the tab -->
+  <path class="edge" d="M 100 94 V 228"/>
+  <text class="label" x="96" y="150" text-anchor="end">Check</text>
+  <path class="edge" d="M 140 230 V 96"/>
+  <text class="label" x="146" y="150">Reprocess</text>
+  <path class="edge" d="M 275 94 V 228"/>
+  <text class="label" x="270" y="200" text-anchor="end">Assign,</text>
+  <text class="label" x="270" y="214" text-anchor="end">Discard</text>
+  <path class="edge" d="M 310 230 V 96"/>
+  <text class="label" x="316" y="150">Reprocess</text>
+  <text class="small" x="316" y="163">(error in Assign)</text>
+  <path class="edge" d="M 460 94 V 228"/>
+  <text class="label" x="466" y="200">Import,</text>
+  <text class="label" x="466" y="214">Discard</text>
+
+  <!-- from the tab to Archived -->
+  <path class="edge" d="M 720 280 H 800 V 96"/>
+  <text class="label" x="808" y="190">Archive</text>
+  <text class="small" x="808" y="203">(by hand)</text>
+
+  <!-- notes -->
+  <text class="small" x="40" y="352">A file that is not ready stays New. Continue runs Check, Assign and Import in one go.</text>
+  <text class="small" x="40" y="368">With an XSD deviation the entry stays Checked and is listed in To Review as well.</text>
+</svg>

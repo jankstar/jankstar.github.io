@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This file is part of the account_banking_folder module for Tryton.
+The COPYRIGHT file at the top level of this repository contains the full
+copyright notices and license terms. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440"
+    viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif"
+    font-size="12" role="img" aria-labelledby="title desc">
+  <title id="title">Folders of an exchange folder</title>
+  <desc id="desc">The bank exchanges files with the banking software only. The banking software exports
+    bank statements into the statement folder IN_CAMT and scans the payment
+    folder OUT_PAIN. Tryton fetches and imports the statement files, moves
+    them into the statement archive folder or the statement error folder,
+    writes payment files into the payment staging folder and renames them
+    into OUT_PAIN. The table below the figure lists the same paths.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+        markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <style>
+    .system { fill: #eeeeee; stroke: #555555; stroke-width: 1.5; }
+    .shared { fill: #eaf1fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .tryton { fill: #f4f4f4; stroke: #888888; stroke-width: 1.5;
+      stroke-dasharray: 4 3; }
+    .share { fill: none; stroke: #4a6fa5; stroke-width: 1;
+      stroke-dasharray: 8 4; }
+    .edge { fill: none; stroke: #333333; stroke-width: 1.3;
+      marker-end: url(#arrow); }
+    .both { fill: none; stroke: #333333; stroke-width: 1.3;
+      marker-start: url(#arrow); marker-end: url(#arrow); }
+    .label { font-size: 11px; fill: #222222; }
+    .small { font-size: 10px; fill: #444444; }
+    .name { font-size: 12px; font-weight: bold; fill: #111111; }
+  </style>
+
+  <!-- systems -->
+  <rect class="system" x="20" y="185" width="110" height="50" rx="6"/>
+  <text class="name" x="75" y="215" text-anchor="middle">Bank</text>
+  <rect class="system" x="200" y="170" width="140" height="80" rx="6"/>
+  <text class="name" x="270" y="205" text-anchor="middle">Banking software</text>
+  <text class="small" x="270" y="222" text-anchor="middle">authorize and send</text>
+  <rect class="system" x="740" y="170" width="140" height="80" rx="6"/>
+  <text class="name" x="810" y="205" text-anchor="middle">Tryton</text>
+  <text class="small" x="810" y="222" text-anchor="middle">no bank connection</text>
+
+  <path class="both" d="M 132 210 H 198"/>
+  <text class="label" x="165" y="202" text-anchor="middle">EBICS</text>
+
+  <!-- share below the root -->
+  <rect class="share" x="400" y="20" width="280" height="400" rx="10"/>
+  <text class="small" x="410" y="36">share below the root (option roots)</text>
+
+  <rect class="shared" x="430" y="50" width="220" height="48" rx="6"/>
+  <text class="name" x="540" y="72" text-anchor="middle">IN_CAMT</text>
+  <text class="small" x="540" y="88" text-anchor="middle">Statement Folder</text>
+
+  <rect class="tryton" x="430" y="122" width="220" height="48" rx="6"/>
+  <text class="name" x="540" y="144" text-anchor="middle">Statement Archive Folder</text>
+  <text class="small" x="540" y="160" text-anchor="middle">Imported, Ignored</text>
+
+  <rect class="tryton" x="430" y="194" width="220" height="48" rx="6"/>
+  <text class="name" x="540" y="216" text-anchor="middle">Statement Error Folder</text>
+  <text class="small" x="540" y="232" text-anchor="middle">Duplicate, Error, Discarded</text>
+
+  <rect class="tryton" x="430" y="276" width="220" height="48" rx="6"/>
+  <text class="name" x="540" y="298" text-anchor="middle">Payment Staging Folder</text>
+  <text class="small" x="540" y="314" text-anchor="middle">same share as OUT_PAIN</text>
+
+  <rect class="shared" x="430" y="356" width="220" height="48" rx="6"/>
+  <text class="name" x="540" y="378" text-anchor="middle">OUT_PAIN</text>
+  <text class="small" x="540" y="394" text-anchor="middle">Payment Folder</text>
+
+  <!-- banking software and the folders -->
+  <path class="edge" d="M 300 170 V 74 H 428"/>
+  <text class="label" x="306" y="54">export of the</text>
+  <text class="label" x="306" y="66">statements</text>
+  <path class="edge" d="M 428 380 H 300 V 252"/>
+  <text class="label" x="306" y="398">scan the transfer folder</text>
+
+  <!-- Tryton and the folders -->
+  <path class="edge" d="M 652 74 H 790 V 168"/>
+  <text class="label" x="660" y="66">Fetch, Import</text>
+  <path class="edge" d="M 760 170 V 146 H 652"/>
+  <text class="small" x="660" y="140">after Import</text>
+  <path class="edge" d="M 738 218 H 652"/>
+  <text class="small" x="660" y="212">Archive by hand</text>
+  <path class="edge" d="M 790 252 V 300 H 652"/>
+  <text class="small" x="660" y="294">Export: write</text>
+  <path class="edge" d="M 540 324 V 354"/>
+  <text class="small" x="546" y="344">rename after the commit</text>
+
+  <!-- legend -->
+  <rect class="shared" x="20" y="300" width="18" height="12"/>
+  <text class="small" x="44" y="310">folder of the banking software and Tryton</text>
+  <rect class="tryton" x="20" y="322" width="18" height="12"/>
+  <text class="small" x="44" y="332">folder of Tryton only</text>
+</svg>
